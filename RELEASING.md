@@ -4,9 +4,9 @@ Mismo patrón que Files. Ambos paquetes mantienen la misma versión. El core es 
 
 ## Primera publicación
 
-La primera publicación pública usa `0.1.1` porque npm tiene reservada la versión `0.1.0` de ambos paquetes. Con los Trusted Publishers configurados y la CI correcta, ejecutar `release.yml` en `main` con `bootstrap=true` y el SHA aprobado en `expected_sha`. Si solo se publica core, repetir la ejecución con el mismo SHA.
+La versión inicial de npm fue `0.1.0`. La `0.1.1` es la primera publicada con Trusted Publishing y procedencia desde GitHub Actions. La etiqueta anotada `v0.1.1` identifica el commit publicado y sirve de base a las siguientes versiones.
 
-Confirmar ambas versiones en npm y crear la etiqueta anotada `v0.1.1` sobre el commit publicado antes de activar la publicación automática. El adaptador se publica con el tarball de `pnpm pack`, que convierte la dependencia de workspace a semver.
+El adaptador se publica con el tarball de `pnpm pack`, que convierte la dependencia de workspace a semver.
 
 ## Trusted Publishing
 
