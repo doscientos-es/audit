@@ -36,11 +36,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          registry-url: https://registry.npmjs.org
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm release:check
-      - run: npm install --global npm@11.25.0 --ignore-scripts
+      - run: npm install --global npm@11.19.0 --ignore-scripts --registry=https://registry.npmjs.org
       - name: Publish the initial packages with OIDC
         env:
           EXPECTED_SHA: ${{ inputs.expected_sha }}
@@ -51,8 +50,8 @@ jobs:
             test "$(node -p "require('./packages/audit-$part/package.json').version")" = '0.1.1'
             pnpm --dir "packages/audit-$part" pack --pack-destination "$RUNNER_TEMP"
             package="@doscientos/audit-$part"
-            if [ "$(npm view "$package@0.1.1" version --prefer-online 2>/dev/null)" != '0.1.1' ]; then
-              npm publish "$RUNNER_TEMP/doscientos-audit-$part-0.1.1.tgz" --access public --provenance
+            if [ "$(npm view "$package@0.1.1" version --prefer-online --registry=https://registry.npmjs.org 2>/dev/null)" != '0.1.1' ]; then
+              npm publish "$RUNNER_TEMP/doscientos-audit-$part-0.1.1.tgz" --access public --provenance --registry=https://registry.npmjs.org
             fi
           done
   prepare:
