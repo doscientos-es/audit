@@ -1,0 +1,52 @@
+name: Publish packages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Prepared release commit (leave blank to retry current main)
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: publish-${{ github.repository }}
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: vars.NPM_WORKSPACE_RELEASE == 'enabled' && github.event_name == 'push' && github.ref == 'refs/heads/main' && github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: doscientos-es/actions/npm-auto-release/workspace@fa2089112a5956cdcd6b234c79fca57a2d7c0783
+        with:
+          mode: prepare
+          packages: |
+            packages/audit-core
+            packages/audit-supabase
+  publish:
+    if: vars.NPM_WORKSPACE_RELEASE == 'enabled' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm-production
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: doscientos-es/actions/npm-auto-release/workspace@fa2089112a5956cdcd6b234c79fca57a2d7c0783
+        with:
+          mode: publish
+          expected-sha: ${{ inputs.expected_sha }}
+          packages: |
+            packages/audit-core
+            packages/audit-supabase

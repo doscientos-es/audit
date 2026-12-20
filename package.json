@@ -1,0 +1,16 @@
+{
+  "name": "@doscientos/audit",
+  "private": true,
+  "packageManager": "pnpm@9.15.2",
+  "scripts": {
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "quality": "pnpm build && pnpm typecheck && pnpm test",
+    "release:check": "pnpm quality && node scripts/check-pack.mjs"
+  },
+  "devDependencies": {
+    "@doscientos/changelog": "0.1.4",
+    "@doscientos/configs": "0.1.10"
+  }
+}
