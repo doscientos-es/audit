@@ -18,7 +18,7 @@ try {
     const manifest = JSON.parse(
       execFileSync('tar', ['-xOzf', tar, 'package/package.json'], { encoding: 'utf8' }),
     )
-    const files = execFileSync('tar', ['-tzf', tar], { encoding: 'utf8' }).trim().split('\n')
+    const files = execFileSync('tar', ['-tzf', tar], { encoding: 'utf8' }).trim().split(/\r?\n/)
     assert.equal(manifest.name, pkg.name)
     assert.equal(manifest.version, pkg.version)
     assert.doesNotMatch(JSON.stringify(manifest.dependencies ?? {}), /workspace:/)
