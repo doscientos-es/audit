@@ -1,6 +1,6 @@
 {
   "name": "@doscientos/audit-supabase",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Supabase persistence, triggers and scoped audit queries",
   "license": "SEE LICENSE IN LICENSE",
   "repository": {
