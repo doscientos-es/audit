@@ -4,22 +4,9 @@ Mismo patrón que Files. Ambos paquetes mantienen la misma versión. El core es 
 
 ## Primera publicación
 
-Desde el commit aprobado de main, con `pnpm release:check` correcto:
+La primera publicación pública usa `0.1.1` porque npm tiene reservada la versión `0.1.0` de ambos paquetes. Con los Trusted Publishers configurados y la CI correcta, ejecutar `release.yml` en `main` con `bootstrap=true` y el SHA aprobado en `expected_sha`. Si solo se publica core, repetir la ejecución con el mismo SHA.
 
-```sh
-mkdir -p ../audit-release
-pnpm --dir packages/audit-core pack --pack-destination "$(realpath ../audit-release)"
-pnpm --dir packages/audit-supabase pack --pack-destination "$(realpath ../audit-release)"
-npm login
-npm publish ../audit-release/doscientos-audit-core-0.1.0.tgz --access public
-npm view @doscientos/audit-core@0.1.0 version
-npm publish ../audit-release/doscientos-audit-supabase-0.1.0.tgz --access public
-npm view @doscientos/audit-supabase@0.1.0 version
-git tag -a v0.1.0 -m v0.1.0
-git push origin v0.1.0
-```
-
-No usar `npm publish` en la carpeta del adaptador: pnpm pack resuelve workspace. Requiere permiso de publicación de @doscientos y 2FA en npm. Antes de etiquetar, confirmar ambas versiones en registry. Si solo se publicó core, reintentar el adaptador desde el mismo commit y los mismos artefactos.
+Confirmar ambas versiones en npm y crear la etiqueta anotada `v0.1.1` sobre el commit publicado antes de activar la publicación automática. El adaptador se publica con el tarball de `pnpm pack`, que convierte la dependencia de workspace a semver.
 
 ## Trusted Publishing
 

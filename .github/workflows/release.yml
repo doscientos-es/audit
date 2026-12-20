@@ -4,6 +4,10 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
+      bootstrap:
+        description: Publish the first release of Audit (0.1.1)
+        default: false
+        type: boolean
       expected_sha:
         description: Prepared release commit (leave blank to retry current main)
         required: false
@@ -14,6 +18,43 @@ concurrency:
   group: publish-${{ github.repository }}
   cancel-in-progress: false
 jobs:
+  bootstrap:
+    if: inputs.bootstrap && vars.NPM_WORKSPACE_RELEASE != 'enabled' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm-production
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm release:check
+      - run: npm install --global npm@11.25.0 --ignore-scripts
+      - name: Publish the initial packages with OIDC
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: |
+          test "$EXPECTED_SHA" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          for part in core supabase; do
+            test "$(node -p "require('./packages/audit-$part/package.json').version")" = '0.1.1'
+            pnpm --dir "packages/audit-$part" pack --pack-destination "$RUNNER_TEMP"
+            package="@doscientos/audit-$part"
+            if [ "$(npm view "$package@0.1.1" version --prefer-online 2>/dev/null)" != '0.1.1' ]; then
+              npm publish "$RUNNER_TEMP/doscientos-audit-$part-0.1.1.tgz" --access public --provenance
+            fi
+          done
   prepare:
     if: vars.NPM_WORKSPACE_RELEASE == 'enabled' && github.event_name == 'push' && github.ref == 'refs/heads/main' && github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
