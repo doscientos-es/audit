@@ -2,10 +2,10 @@
 
 Un workspace, dos paquetes versionados conjuntamente:
 
-| Paquete | Responsabilidad |
-| --- | --- |
-| [@doscientos/audit-core](packages/audit-core) | Contrato TypeScript, validación de eventos, diferencias allowlist y puertos de lectura/escritura. Sin dependencias runtime. |
-| [@doscientos/audit-supabase](packages/audit-supabase) | Adaptador RPC, migración PostgreSQL, captura transaccional opt-in, consultas paginadas y escritura explícita de servidor. |
+| Paquete                                               | Responsabilidad                                                                                                             |
+| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| [@doscientos/audit-core](packages/audit-core)         | Contrato TypeScript, validación de eventos, diferencias allowlist y puertos de lectura/escritura. Sin dependencias runtime. |
+| [@doscientos/audit-supabase](packages/audit-supabase) | Adaptador RPC, migración PostgreSQL, captura transaccional opt-in, consultas paginadas y escritura explícita de servidor.   |
 
 Audit no sustituye Auth, la autorización de negocio, la telemetría ni un sistema de almacenamiento de evidencias. No existe un servidor central de Doscientos: cada aplicación conserva sus datos en su propia base. Las etiquetas, traducciones, presentación y resolución de nombres de usuarios pertenecen al producto o a primitives compartidas de UI.
 
@@ -48,3 +48,8 @@ Los tests de persistencia ejecutan la migración en PostgreSQL mediante PGlite (
 - Auth: la app aporta identidad verificada; core y adaptador no requieren Auth ni React.
 - UI, PWA, billing y files: no necesarios en los paquetes. Los consumidores pueden integrarlos.
 - Sin variables de entorno propias; el consumidor configura sus clientes Supabase por separado.
+
+## Licencia
+
+[Software propietario](./LICENSE). Que el código sea público no concede permiso
+para usarlo. Solicita autorización previa por escrito a [dev@doscientos.es](mailto:dev@doscientos.es).

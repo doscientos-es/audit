@@ -1,9 +1,12 @@
-Doscientos DAL v1.0
+Copyright (c) 2026 Doscientos. All rights reserved.
 
-Copyright (c) 2026 Doscientos
+This software is proprietary, not open source. Public availability on GitHub
+or a package registry does not grant a license to use the software.
 
-Permission is granted, free of charge, to use this software commercially and privately,
-provided that visible credit to Doscientos is retained.
+Except as permitted by applicable law or by GitHub's Terms of Service for
+public repositories (such as viewing and forking on GitHub), you must obtain
+prior written permission from Doscientos to use, copy, modify, or distribute
+this software. To request permission, contact dev@doscientos.es.
 
-Modification, redistribution, sublicensing, and offering this software as a service are
-not permitted without written permission. The complete license is available from Doscientos.
+This notice does not affect rights already granted for earlier versions,
+separate written agreements, or licenses for third-party components.
